@@ -1,0 +1,5 @@
+{
+ "logo":{"type":"kitty","source":"~/.config/noctis/noctis.png","width":16,"height":8},
+ "display":{"color":{"keys":"magenta","title":"blue"}},
+ "modules":["title","os","kernel","wm","cpu","gpu","memory","uptime"]
+}

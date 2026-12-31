@@ -1,0 +1,10 @@
+format = "$directory$git_branch$git_status$character"
+add_newline = false
+[directory]
+style = "bold blue"
+[git_branch]
+style = "purple"
+symbol = "⎇ "
+[character]
+success_symbol = "[☾](bold purple)"
+error_symbol = "[×](bold red)"

@@ -1,0 +1,7 @@
+[general]
+framerate = 30
+bar_width = 2
+bar_spacing = 1
+[color]
+foreground = 'magenta'
+background = 'default'

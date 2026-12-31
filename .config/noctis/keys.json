@@ -1,0 +1,12 @@
+{
+ "terminal":"SUPER + Return","launcher":"SUPER + space","files":"SUPER + E","browser":"SUPER + B",
+ "close":"SUPER + Q","fullscreen":"SUPER + F","clipboard":"SUPER + V","dashboard":"SUPER + D",
+ "control":"SUPER + A","notifications":"SUPER + N","wallpaper":"SUPER + W","theme toggle":"SUPER + T",
+ "settings":"SUPER + I","lock":"SUPER + L","gamemode toggle":"SUPER + G","overview":"SUPER + Tab",
+ "switch":"ALT + Tab","power":"SUPER + Escape","region":"SUPER + SHIFT + S","capture":"Print",
+ "record":"SUPER + SHIFT + R","color":"SUPER + SHIFT + C","shortcuts":"SUPER + H",
+ "float":"SUPER + P","scratch":"SUPER + Z","stash":"SUPER + SHIFT + Z",
+ "louder":"XF86AudioRaiseVolume","quieter":"XF86AudioLowerVolume","mute":"XF86AudioMute",
+ "mic":"XF86AudioMicMute","lightUp":"XF86MonBrightnessUp","lightDown":"XF86MonBrightnessDown",
+ "play":"XF86AudioPlay","pause":"XF86AudioPause","next":"XF86AudioNext","previous":"XF86AudioPrev"
+}

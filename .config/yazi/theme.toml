@@ -1,0 +1,5 @@
+[mgr]
+cwd = { fg = "blue" }
+find_keyword = { fg = "magenta", bold = true }
+[mode]
+normal_main = { fg = "black", bg = "magenta", bold = true }

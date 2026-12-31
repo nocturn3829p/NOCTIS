@@ -1,0 +1,4 @@
+{
+ "dark":{"bg":"#0B0A10","base":"#121119","card":"#191721","high":"#24212F","fg":"#F4F2FA","muted":"#AAA5B8","accent":"#A78BFA","blue":"#C4B5FD","edge":"#302C3B","ok":"#86EFAC","warn":"#FCD34D","error":"#FDA4AF"},
+ "light":{"bg":"#F5F5F7","base":"#EEEEF2","card":"#FFFFFF","high":"#E7E8EE","fg":"#191A20","muted":"#626570","accent":"#7254C7","blue":"#4169B2","edge":"#DCDDE5","ok":"#287A43","warn":"#956500","error":"#BC3945"}
+}

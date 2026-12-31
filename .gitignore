@@ -1,0 +1,6 @@
+.lab/
+__pycache__/
+*.pyc
+NOCTIS-*.tar.gz*
+/target/
+/.local/bin/noctis

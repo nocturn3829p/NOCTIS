@@ -1,0 +1,40 @@
+{
+  "theme": [
+    "dark",
+    "light"
+  ],
+  "schedule": [
+    "manual",
+    "clock",
+    "sun"
+  ],
+  "bar": [
+    "top",
+    "bottom"
+  ],
+  "layout": [
+    "dwindle",
+    "master"
+  ],
+  "language": [
+    "pt_BR",
+    "en_US"
+  ],
+  "keyboard": [
+    "br",
+    "us",
+    "us,br",
+    "br,us"
+  ],
+  "pinned": [
+    "",
+    "clock",
+    "system",
+    "weather",
+    "music",
+    "calendar",
+    "notes",
+    "battery",
+    "tools"
+  ]
+}
