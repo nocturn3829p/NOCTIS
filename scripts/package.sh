@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$(realpath "$0")")/.."
-archive=NOCTIS-Rust-3.1.0-alpha.1-x86_64.tar.gz
+archive=NOCTIS-Rust-3.1.0-alpha.1-qt6-x86_64.tar.gz
 [[ $(uname -m) == x86_64 ]]
 ./scripts/build.sh
 tar --sort=name --owner=0 --group=0 --numeric-owner --exclude=__pycache__ --exclude='*.pyc' \

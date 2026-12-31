@@ -13,7 +13,9 @@ class Migration(unittest.TestCase):
         self.tools=self.h/"bin"
         self.tools.mkdir()
         self.env=dict(HOME=str(self.h),PATH=f"{self.tools}:/usr/bin",XDG_RUNTIME_DIR=str(self.h))
-        for tool in ("qmlformat","Hyprland","systemd-detect-virt"):
+        self.stub("qmlformat",'echo "qmlformat 1.0"; test "$1" = --version')
+        self.stub("qmlformat6",'echo "qmlformat 6.12.1"')
+        for tool in ("Hyprland","systemd-detect-virt"):
             self.stub(tool,"exit 0")
     def stub(self,tool,code):
         path=self.tools/tool

@@ -113,20 +113,33 @@ impl App {
                 "Link divergente {k}"
             );
         }
+        // Arch installs the Qt 5 formatter under the unversioned name.
+        let formatter = [
+            "/usr/lib/qt6/bin/qmlformat",
+            "qmlformat6",
+            "qmlformat-qt6",
+            "qmlformat",
+        ]
+        .into_iter()
+        .find(|cmd| {
+            let Ok(r) = proc(&[cmd, "--version"], 5) else {
+                return false;
+            };
+            r.status.success()
+                && [r.stdout, r.stderr].iter().any(|b| {
+                    string(b)
+                        .split_whitespace()
+                        .any(|part| part.starts_with("6."))
+                })
+        })
+        .context("qmlformat do Qt 6 ausente. Confira o pacote qt6-declarative.")?;
         let mut dirs = vec![self.root.join(".config/quickshell/noctis")];
         while let Some(dir) = dirs.pop() {
             for f in entries(dir) {
                 if f.is_dir() && !f.is_symlink() {
                     dirs.push(f)
                 } else if f.extension().is_some_and(|x| x == "qml") {
-                    call(&[
-                        if available("qmlformat") {
-                            "qmlformat"
-                        } else {
-                            "/usr/lib/qt6/bin/qmlformat"
-                        },
-                        st(&f),
-                    ])?;
+                    call(&[formatter, st(&f)])?;
                 }
             }
         }

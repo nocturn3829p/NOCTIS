@@ -6,9 +6,9 @@ Use a mesma conta que instalou a 3.0.0. O pacote para Linux x86_64 inclui um exe
 
 ```bash
 cd ~/Downloads
-sha256sum -c NOCTIS-Rust-3.1.0-alpha.1-x86_64.tar.gz.sha256 &&
+sha256sum -c NOCTIS-Rust-3.1.0-alpha.1-qt6-x86_64.tar.gz.sha256 &&
 test ! -e "$HOME/NOCTIS-Rust" &&
-tar -xzf NOCTIS-Rust-3.1.0-alpha.1-x86_64.tar.gz -C "$HOME" &&
+tar -xzf NOCTIS-Rust-3.1.0-alpha.1-qt6-x86_64.tar.gz -C "$HOME" &&
 "$HOME/NOCTIS-Rust/rust.sh" testar
 ```
 
