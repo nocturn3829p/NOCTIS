@@ -6,7 +6,7 @@ use std::{
     env, fs,
     io::Write,
     os::unix::{
-        fs::{symlink, FileTypeExt},
+        fs::{symlink, FileTypeExt, PermissionsExt},
         process::CommandExt,
     },
     path::{Path, PathBuf},
@@ -94,8 +94,11 @@ fn text(p: impl AsRef<Path>) -> String {
 }
 fn available(name: &str) -> bool {
     !name.is_empty()
-        && env::split_paths(&env::var_os("PATH").unwrap_or_default())
-            .any(|p| p.join(name).is_file())
+        && env::split_paths(&env::var_os("PATH").unwrap_or_default()).any(|p| {
+            p.join(name).metadata().is_ok_and(|metadata| {
+                metadata.is_file() && metadata.permissions().mode() & 0o111 != 0
+            })
+        })
 }
 fn proc(cmd: &[&str], secs: u32) -> Result<Output> {
     let mut c = Command::new("timeout");

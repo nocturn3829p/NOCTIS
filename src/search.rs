@@ -141,10 +141,18 @@ impl App {
                 }
             }
             "#" if q.chars().count() >= 2 => {
-                let mut stack = vec![self.home.clone()];
-                let mut hits = 0;
-                while let Some(dir) = stack.pop() {
+                // Bound traversal so a large HOME cannot stall the launcher.
+                const MAX_VISITED: usize = 10_000;
+                const MAX_DEPTH: usize = 8;
+                let mut stack = vec![(self.home.clone(), 0usize)];
+                let mut visited = 0usize;
+                let mut hits = 0usize;
+                while let Some((dir, depth)) = stack.pop() {
                     for f in entries(dir) {
+                        visited += 1;
+                        if visited > MAX_VISITED {
+                            return Ok(());
+                        }
                         let name = f.file_name().unwrap_or_default().to_string_lossy();
                         if name.starts_with('.') || name == "node_modules" {
                             continue;
@@ -156,8 +164,8 @@ impl App {
                                 return Ok(());
                             }
                         }
-                        if !f.is_symlink() && f.is_dir() {
-                            stack.push(f);
+                        if depth < MAX_DEPTH && !f.is_symlink() && f.is_dir() {
+                            stack.push((f, depth + 1));
                         }
                     }
                 }
